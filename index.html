@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garden Post Creative — Video Content That Grows</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:      #3A6B30;
+      --green-mid:  #5A8F4E;
+      --green-pale: #EBF2E7;
+      --green-line: #C8DEC0;
+      --ink:        #1C1C1A;
+      --ink-soft:   #5A5A54;
+      --white:      #FAFAF8;
+      --radius:     6px;
+      --transition: 0.25s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ───────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250,250,248,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--green-line);
+      padding: 0 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav-wordmark {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .nav-wordmark img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+    }
+    .wordmark-text {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.01em;
+      color: var(--green);
+    }
+    .wordmark-text span {
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--green); }
+
+    .nav-cta {
+      background: var(--green);
+      color: #fff !important;
+      padding: 0.45rem 1.1rem;
+      border-radius: var(--radius);
+      transition: background var(--transition) !important;
+    }
+    .nav-cta:hover { background: var(--green-mid) !important; color: #fff !important; }
+
+    /* ── HERO ──────────────────────────────────────────────── */
+    #hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 5vw 4rem;
+      background: linear-gradient(170deg, #fff 0%, var(--green-pale) 100%);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+    }
+
+    .hero-headline {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 1.1;
+      color: var(--ink);
+      max-width: 800px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-headline em {
+      color: var(--green);
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--ink-soft);
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-leaf {
+      position: absolute;
+      right: 8vw;
+      top: 14vh;
+      width: 90px;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      border-radius: var(--radius);
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition);
+    }
+    .btn-primary {
+      background: var(--green);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--green-mid); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--green);
+      border: 1.5px solid var(--green);
+    }
+    .btn-outline:hover { background: var(--green-pale); }
+
+    .hero-reel {
+      margin-top: 3.5rem;
+      width: 100%;
+      max-width: 900px;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 12px 48px rgba(58,107,48,0.15), 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .hero-reel iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ── SECTION COMMON ────────────────────────────────────── */
+    section { padding: 6rem 5vw; }
+
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--green);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--green-line);
+      margin: 0;
+    }
+
+    /* ── SERVICES ──────────────────────────────────────────── */
+    #services {
+      background: #fff;
+    }
+
+    .services-intro {
+      max-width: 560px;
+      margin-bottom: 4rem;
+    }
+    .services-intro p {
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      max-width: 1000px;
+    }
+
+    .service-card {
+      background: transparent;
+      padding: 0;
+      border-top: 2px solid var(--green-line);
+      padding-top: 2rem;
+    }
+    .service-card:nth-child(3),
+    .service-card:nth-child(4) {
+      background: transparent;
+    }
+
+    .service-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.5rem;
+      color: var(--green-line);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .service-tags {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 100px;
+      background: var(--green-pale);
+      color: var(--green);
+      border: 1px solid var(--green-line);
+    }
+    .service-card:nth-child(3) .tag,
+    .service-card:nth-child(4) .tag {
+      background: var(--green-pale);
+    }
+
+    /* ── CLIENTS ───────────────────────────────────────────── */
+    #clients {
+      background: var(--green-pale);
+      text-align: center;
+      padding: 4rem 5vw;
+    }
+
+    .clients-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--green);
+      font-weight: 500;
+      margin-bottom: 2rem;
+    }
+
+    .client-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem 1.5rem;
+    }
+
+    .client-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.1rem, 2vw, 1.6rem);
+      color: var(--ink);
+      opacity: 0.7;
+      transition: opacity var(--transition);
+      white-space: nowrap;
+    }
+    .client-name:hover { opacity: 1; }
+
+    .client-dot {
+      color: var(--green-line);
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    /* ── WORK ──────────────────────────────────────────────── */
+    #work {
+      background: #fff;
+    }
+
+    .work-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .work-item {
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--green-pale);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .work-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(58,107,48,0.12);
+    }
+
+    .work-embed {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+    }
+    .work-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* ── ABOUT ─────────────────────────────────────────────── */
+    #about {
+      background: var(--green-pale);
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: center;
+      max-width: 1000px;
+    }
+
+    .about-leaf-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .about-leaf {
+      width: 180px;
+      opacity: 0.75;
+    }
+
+    .about-text .section-title { margin-bottom: 1.25rem; }
+    .about-text p {
+      color: var(--ink-soft);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    .about-text p:last-of-type { margin-bottom: 1.75rem; }
+
+    .about-stat-row {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 0.5rem;
+    }
+    .about-stat strong {
+      display: block;
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: var(--green);
+      line-height: 1;
+    }
+    .about-stat span {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* ── CONTACT ───────────────────────────────────────────── */
+    #contact {
+      background: #fff;
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: start;
+      max-width: 900px;
+    }
+
+    .contact-left p {
+      color: var(--ink-soft);
+      margin-top: 1rem;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+    .contact-left .btn { margin-top: 1.75rem; }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .form-field label {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--green-pale);
+      border: 1.5px solid var(--green-line);
+      border-radius: var(--radius);
+      padding: 0.65rem 0.85rem;
+      outline: none;
+      transition: border-color var(--transition), background var(--transition);
+      width: 100%;
+      resize: vertical;
+    }
+    .form-field input::placeholder,
+    .form-field textarea::placeholder { color: #aaa; }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--green);
+      background: #fff;
+    }
+    .form-field textarea { min-height: 110px; }
+
+    .form-submit {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 0.85rem 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+      align-self: flex-start;
+    }
+    .form-submit:hover { background: var(--green-mid); transform: translateY(-1px); }
+
+    .form-success {
+      display: none;
+      background: var(--green-pale);
+      border: 1px solid var(--green-line);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      color: var(--green);
+      font-size: 0.95rem;
+    }
+
+    /* ── FOOTER ────────────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.5);
+      padding: 2rem 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-wordmark {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.8);
+    }
+
+    footer a {
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    footer a:hover { color: rgba(255,255,255,0.9); }
+
+    /* ── RESPONSIVE ────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-leaf { width: 55px; top: 10vh; right: 4vw; }
+      .services-grid { grid-template-columns: 1fr; }
+      .work-grid { grid-template-columns: 1fr; }
+      .about-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .about-leaf-wrap { display: none; }
+      .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-wordmark">
+      <img src="assets/leaf.gif" alt="leaf" />
+      <span class="wordmark-text">Garden Post <span>Creative</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" style="position:relative;">
+    <img src="assets/leaf.gif" alt="" class="hero-leaf" aria-hidden="true" />
+    <p class="hero-eyebrow">NYC-Based Video Production</p>
+    <h1 class="hero-headline">Videos that grow <br /><em>organically.</em></h1>
+    <p class="hero-sub">Short form, social, and corporate video — edited with clarity, delivered without complication.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;">
+      <a href="#work" class="btn btn-primary">See Our Work</a>
+      <a href="#contact" class="btn btn-outline">Work With Us</a>
+    </div>
+    <div class="hero-reel">
+      <iframe
+        src="https://player.vimeo.com/video/743280736?autoplay=0&title=0&byline=0&portrait=0&color=3A6B30"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen
+        title="Garden Post Creative — Showreel">
+      </iframe>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- CLIENTS 
+  <section id="clients">
+    <p class="clients-label">Trusted by</p>
+    <div class="client-list">
+      <span class="client-name">ESPN</span>
+      <span class="client-dot">·</span>
+      <span class="client-name">Google</span>
+      <span class="client-dot">·</span>
+      <span class="client-name">Facebook</span>
+      <span class="client-dot">·</span>
+      <span class="client-name">MSG</span>
+      <span class="client-dot">·</span>
+      <span class="client-name">Glossier</span>
+      <span class="client-dot">·</span>
+      <span class="client-name">Adidas</span>
+      <span class="client-dot">·</span>
+      <span class="client-name">Call of Duty</span>
+      <span class="client-dot">·</span>
+      <span class="client-name">Kraft Foods</span>
+    </div>
+  </section>
+-->
+  <hr class="divider" />
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-intro">
+      <p class="section-label">What We Do</p>
+      <h2 class="section-title">Simple process.<br />Lasting impression.</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-number">01</div>
+        <h3>Social &amp; Short Form</h3>
+        <p>We understand the feed — its rhythm, its pace, its demands.</p>
+        <div class="service-tags">
+          <span class="tag">Instagram Reels</span>
+          <span class="tag">TikTok</span>
+          <span class="tag">YouTube Shorts</span>
+          <span class="tag">Paid Social</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-number">02</div>
+        <h3>Corporate &amp; Brand Video</h3>
+        <p>Training videos, conference coverage, brand films, and internal content.</p>
+        <div class="service-tags">
+          <span class="tag">Training</span>
+          <span class="tag">Conferences</span>
+          <span class="tag">Brand Films</span>
+          <span class="tag">Internal Comms</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-number">03</div>
+        <h3>Color &amp; Sound</h3>
+        <p>Finishing touches that make the difference.</p>
+        <div class="service-tags">
+          <span class="tag">Color Grading</span>
+          <span class="tag">Sound Mix</span>
+          <span class="tag">Music</span>
+          <span class="tag">Subtitles</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="work-header">
+      <div>
+        <p class="section-label">Selected Work</p>
+        <h2 class="section-title">What we've grown.</h2>
+      </div>
+    </div>
+    <div class="work-grid">
+      <div class="work-item">
+        <div class="work-embed">
+          <iframe
+            src="https://player.vimeo.com/video/1167802380?title=0&byline=0&portrait=0&color=3A6B30"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+      <div class="work-item">
+        <div class="work-embed">
+          <iframe
+            src="https://player.vimeo.com/video/1167802584?title=0&byline=0&portrait=0&color=3A6B30"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+      <div class="work-item">
+        <div class="work-embed">
+          <iframe
+            src="https://player.vimeo.com/video/1167797233?title=0&byline=0&portrait=0&color=3A6B30"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+      <div class="work-item">
+        <div class="work-embed">
+          <iframe
+            src="https://player.vimeo.com/video/456354692?title=0&byline=0&portrait=0&color=3A6B30"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="about-leaf-wrap">
+        <img src="assets/leaf.gif" alt="leaf" class="about-leaf" />
+      </div>
+      <div class="about-text">
+        <p class="section-label">About Us</p>
+        <h2 class="section-title">Ten years in the field.</h2>
+         <p>Garden Post Creative is a NYC-based creative agency with over a decade of experience delivering unforgettable, conversation starting work that cuts through the noise.</p>
+        <p>Whether you're a brand, agency, or production company, we plug in seamlessly, make progress, and care about the work.</p>
+        <div class="about-stat-row">
+          <div class="about-stat">
+            <strong>10+</strong>
+            <span>Years Experience</span>
+          </div>
+          <div class="about-stat">
+            <strong>100+</strong>
+            <span>Campaigns Launched</span>
+          </div>
+          <div class="about-stat">
+            <strong>NYC</strong>
+            <span>Based</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <p class="section-label">Contact</p>
+        <h2 class="section-title">Let's make something.</h2>
+        <p>Tell us about your project.</p>
+        <a href="mailto:dannyeligarfield@gmail.com" class="btn btn-primary" style="margin-top:1.5rem;">
+          Email Us Directly
+        </a>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@company.com" required />
+          </div>
+        </div>
+  
+        <div class="form-field">
+          <label for="message">Tell us about your project</label>
+          <textarea id="message" name="message" placeholder="Scope, timeline, platform — anything helps." required></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message →</button>
+        <div class="form-success" id="formSuccess">
+          Thanks! We'll be in touch shortly.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-wordmark">Garden Post Creative</span>
+    <span>© 2025 · NYC</span>
+    <a href="mailto:dannyeligarfield@gmail.com">Write to us.</a>
+  </footer>
+
+  <script>
+    // Contact form → mailto fallback
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name    = document.getElementById('name').value;
+      const email   = document.getElementById('email').value;
+      const service = document.getElementById('service').value;
+      const message = document.getElementById('message').value;
+
+      const subject = encodeURIComponent('Garden Post Creative — Project Inquiry');
+      const body    = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nService: ${service}\n\n${message}`
+      );
+
+      window.location.href = `mailto:dannyeligarfield@gmail.com?subject=${subject}&body=${body}`;
+
+      document.getElementById('formSuccess').style.display = 'block';
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
