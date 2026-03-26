@@ -11,13 +11,13 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --green:      #3A6B30;
-      --green-mid:  #5A8F4E;
-      --green-pale: #EBF2E7;
-      --green-line: #C8DEC0;
-      --ink:        #1C1C1A;
-      --ink-soft:   #5A5A54;
-      --white:      #FAFAF8;
+      --green:      #FF6B35;
+      --green-mid:  #FF8C42;
+      --green-pale: #1A1A1A;
+      --green-line: #333333;
+      --ink:        #FFFFFF;
+      --ink-soft:   #CCCCCC;
+      --white:      #0A0A0A;
       --radius:     6px;
       --transition: 0.25s ease;
     }
@@ -37,7 +37,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(250,250,248,0.92);
+      background: rgba(10,10,10,0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--green-line);
       padding: 0 5vw;
@@ -103,7 +103,7 @@
       justify-content: center;
       text-align: center;
       padding: 6rem 5vw 4rem;
-      background: linear-gradient(170deg, #fff 0%, var(--green-pale) 100%);
+      background: linear-gradient(170deg, #0A0A0A 0%, #1A1A1A 100%);
     }
 
     .hero-eyebrow {
@@ -159,13 +159,13 @@
     }
     .btn-primary {
       background: var(--green);
-      color: #fff;
+      color: #000;
     }
     .btn-primary:hover { background: var(--green-mid); transform: translateY(-1px); }
     .btn-outline {
       background: transparent;
-      color: var(--green);
-      border: 1.5px solid var(--green);
+      color: var(--ink);
+      border: 1.5px solid var(--green-line);
     }
     .btn-outline:hover { background: var(--green-pale); }
 
@@ -212,7 +212,7 @@
 
     /* ── SERVICES ──────────────────────────────────────────── */
     #services {
-      background: #fff;
+      background: #0A0A0A;
     }
 
     .services-intro {
@@ -285,7 +285,7 @@
 
     /* ── CLIENTS ───────────────────────────────────────────── */
     #clients {
-      background: var(--green-pale);
+      background: #0A0A0A;
       text-align: center;
       padding: 4rem 5vw;
     }
@@ -311,7 +311,7 @@
       font-family: 'DM Serif Display', serif;
       font-size: clamp(1.1rem, 2vw, 1.6rem);
       color: var(--ink);
-      opacity: 0.7;
+      opacity: 0.6;
       transition: opacity var(--transition);
       white-space: nowrap;
     }
@@ -325,7 +325,7 @@
 
     /* ── WORK ──────────────────────────────────────────────── */
     #work {
-      background: #fff;
+      background: #0A0A0A;
     }
 
     .work-header {
@@ -347,12 +347,12 @@
       border-radius: 8px;
       overflow: hidden;
       background: var(--green-pale);
-      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      box-shadow: 0 2px 12px rgba(255,107,53,0.1);
       transition: transform var(--transition), box-shadow var(--transition);
     }
     .work-item:hover {
       transform: translateY(-3px);
-      box-shadow: 0 8px 28px rgba(58,107,48,0.12);
+      box-shadow: 0 8px 28px rgba(255,107,53,0.15);
     }
 
     .work-embed {
@@ -368,7 +368,7 @@
 
     /* ── ABOUT ─────────────────────────────────────────────── */
     #about {
-      background: var(--green-pale);
+      background: #1A1A1A;
     }
 
     .about-inner {
@@ -419,7 +419,7 @@
 
     /* ── CONTACT ───────────────────────────────────────────── */
     #contact {
-      background: #fff;
+      background: #0A0A0A;
     }
 
     .contact-inner {
@@ -436,7 +436,7 @@
       font-size: 1rem;
       line-height: 1.7;
     }
-    .contact-left .btn { margin-top: 1.75rem; }
+    .contact-left .btn { margin-top: 1.5rem; }
 
     .contact-form {
       display: flex;
@@ -478,18 +478,18 @@
       resize: vertical;
     }
     .form-field input::placeholder,
-    .form-field textarea::placeholder { color: #aaa; }
+    .form-field textarea::placeholder { color: #666; }
     .form-field input:focus,
     .form-field select:focus,
     .form-field textarea:focus {
       border-color: var(--green);
-      background: #fff;
+      background: #0A0A0A;
     }
     .form-field textarea { min-height: 110px; }
 
     .form-submit {
       background: var(--green);
-      color: #fff;
+      color: #000;
       border: none;
       border-radius: var(--radius);
       padding: 0.85rem 2rem;
@@ -514,8 +514,8 @@
 
     /* ── FOOTER ────────────────────────────────────────────── */
     footer {
-      background: var(--ink);
-      color: rgba(255,255,255,0.5);
+      background: #000;
+      color: rgba(255,255,255,0.4);
       padding: 2rem 5vw;
       display: flex;
       align-items: center;
@@ -528,15 +528,15 @@
     .footer-wordmark {
       font-family: 'DM Serif Display', serif;
       font-size: 1rem;
-      color: rgba(255,255,255,0.8);
+      color: rgba(255,255,255,0.7);
     }
 
     footer a {
-      color: rgba(255,255,255,0.5);
+      color: rgba(255,255,255,0.4);
       text-decoration: none;
       transition: color var(--transition);
     }
-    footer a:hover { color: rgba(255,255,255,0.9); }
+    footer a:hover { color: rgba(255,255,255,0.8); }
 
     /* ── RESPONSIVE ────────────────────────────────────────── */
     @media (max-width: 768px) {
