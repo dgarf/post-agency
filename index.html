@@ -84,6 +84,23 @@
       margin-bottom: 1rem;
     }
 
+    /* ── HERO LOGO ─────────────────────────────────────────── */
+    .hero-logo {
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+    .footer-logo {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      flex-shrink: 0;
+    }
+
     /* ── RYB SQUARES ───────────────────────────────────────── */
     .ryb-squares {
       display: flex;
@@ -284,22 +301,20 @@
 
     .services-header {
       max-width: 1100px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
       margin-bottom: 3rem;
-      align-items: end;
     }
-    .services-header p {
+    .services-header p.services-desc {
       font-size: 1rem;
       color: var(--ink-soft);
       line-height: 1.75;
+      margin-top: 0.5rem;
+      max-width: 600px;
     }
 
     .services-grid {
       max-width: 1100px;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       border: var(--bw) solid var(--ink);
     }
 
@@ -633,6 +648,9 @@
     }
 
     .footer-wordmark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-family: 'Space Grotesk', sans-serif;
       font-size: 1rem;
       font-weight: 700;
@@ -666,7 +684,7 @@
       .services-grid { grid-template-columns: 1fr 1fr; }
       .service-card { border-right: none; border-bottom: var(--bw) solid var(--ink); }
       .service-card:nth-child(odd) { border-right: var(--bw) solid var(--ink); }
-      .service-card:last-child { border-bottom: none; }
+      .service-card:last-child { border-bottom: none; border-right: none; }
       .work-grid { grid-template-columns: 1fr; }
       .work-item-featured { grid-column: span 1; border-bottom: var(--bw) solid var(--ink); }
       .work-item:last-child { border-left: none; border-top: var(--bw) solid var(--ink); }
@@ -707,20 +725,16 @@
   <!-- HERO -->
   <section id="hero">
     <div class="hero-inner">
-      <div class="ryb-squares" aria-hidden="true">
-        <span class="sq-r"></span>
-        <span class="sq-y"></span>
-        <span class="sq-b"></span>
-      </div>
+      <img src="assets/kino-logo.png" alt="Kino Spot" class="hero-logo" />
       <div class="hero-layout">
         <div class="hero-left">
           <p class="eyebrow">NYC Post-Production Studio</p>
           <h1 class="hero-headline">
-            Ready, set,<br><span class="hi-red">launch.</span>
+            Your product deserves<br>a <span class="hi-red">proper spot.</span>
           </h1>
         </div>
         <div class="hero-right">
-          <p class="hero-sub">Make an impression with crafted video. Keep a following, with unique content.</p>
+          <p class="hero-sub">Complex products need clear stories.</p>
           <div class="hero-cta-row">
             <a href="#work" class="btn btn-primary">See Our Work</a>
             <a href="#contact" class="btn btn-outline">Get in Touch</a>
@@ -733,35 +747,22 @@
   <!-- SERVICES -->
   <section id="services">
     <div class="services-header">
-      <div>
-        <p class="eyebrow">What We Do</p>
-        <h2 class="section-title">Five things we do<br>exceptionally well.</h2>
-      </div>
-      <p>We do the work that moves the needle for B2B brands. Senior talent, transparent pricing, and a process that values your time and bandwidth.</p>
+      <p class="eyebrow">What We Do</p>
+      <p class="services-desc">We do the work that moves the needle for B2B brands. Senior talent, transparent pricing, and a process that values your time and bandwidth.</p>
     </div>
     <div class="services-grid">
       <div class="service-card">
         <div class="service-num">01</div>
-        <h3>Editing</h3>
-        <p>Assembly through final cut. Every frame earns its place — we shape footage into focused, compelling stories.</p>
+        <h3>Product Launch &amp; Explainer Videos</h3>
+        <p>Product demos, onboarding flows, feature launches, and campaign edits. Complex products made clear and compelling.</p>
       </div>
       <div class="service-card">
         <div class="service-num">02</div>
-        <h3>Motion Graphics</h3>
-        <p>UI-forward motion for SaaS content. Product demos, data viz, and branded animation that feels native to the platform.</p>
+        <h3>Creative Strategy</h3>
+        <p>Content series planning, hook writing, and platform guidance. We help you build an audience — not just a video.</p>
       </div>
       <div class="service-card">
         <div class="service-num">03</div>
-        <h3>Explainer Video</h3>
-        <p>Product demos, onboarding flows, feature launches. Complex products made clear in under two minutes.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-num">04</div>
-        <h3>Creative Strategy</h3>
-        <p>Content series planning, hook writing, platform guidance. We help you build an audience — not just a video.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-num">05</div>
         <h3>Compliance &amp; Delivery</h3>
         <p>Platform specs, legal titles, closed captions, and a master package — every format, every platform, done right.</p>
       </div>
@@ -974,7 +975,10 @@
 
   <!-- FOOTER -->
   <footer>
-    <span class="footer-wordmark">KINO<span class="dot">·</span>SPOT</span>
+    <span class="footer-wordmark">
+      <img src="assets/kino-logo.png" alt="" class="footer-logo" aria-hidden="true" />
+      KINO<span class="dot">·</span>SPOT
+    </span>
     <span class="footer-meta">© 2026 · New York City</span>
     <a href="mailto:dannyeligarfield@gmail.com">Get in touch</a>
   </footer>
