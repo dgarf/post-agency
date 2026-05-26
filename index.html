@@ -3,551 +3,687 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Garden Post Creative — Video Content That Grows</title>
+  <title>Kino Spot — B2B Video Post-Production Studio, NYC</title>
+  <meta name="description" content="Kino Spot is a NYC-based post-production studio specializing in B2B SaaS explainers, motion graphics, branded video, and remote post-production. Senior freelance video editor NYC." />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --green:      #FF6B35;
-      --green-mid:  #FF8C42;
-      --green-pale: #1A1A1A;
-      --green-line: #333333;
-      --ink:        #FFFFFF;
-      --ink-soft:   #CCCCCC;
-      --white:      #0A0A0A;
-      --radius:     6px;
-      --transition: 0.25s ease;
+      --bg:         #F4F3EE;
+      --bg-alt:     #ECEAE4;
+      --bg-yellow:  #F5C800;
+      --bg-blue:    #1535A0;
+      --bg-dark:    #080808;
+
+      --ink:        #080808;
+      --ink-soft:   #46433D;
+      --ink-faint:  #888480;
+
+      --line:       #C8C6BE;
+      --line-dark:  #707068;
+
+      --red:        #D42B2B;
+      --blue:       #1535A0;
+
+      --red-hi:     #FF3535;
+      --yellow-hi:  #FFD600;
+      --blue-hi:    #5090FF;
+
+      --bw: 3px;
+      --transition: 0.14s ease;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--white);
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
       color: var(--ink);
       font-size: 16px;
       line-height: 1.6;
     }
+
+    /* ── EYEBROW CHIP ──────────────────────────────────────── */
+    .eyebrow {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.67rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--yellow-hi);
+      border: 2px solid var(--ink);
+      padding: 0.2rem 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+    /* variant: on dark bg */
+    .eyebrow-inv {
+      background: var(--red-hi);
+      color: #fff;
+      border-color: rgba(255,255,255,0.25);
+    }
+    /* variant: on blue bg */
+    .eyebrow-blue {
+      background: var(--yellow-hi);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    /* ── RYB SQUARES ───────────────────────────────────────── */
+    .ryb-squares {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 1.5rem;
+    }
+    .ryb-squares span {
+      display: block;
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--ink);
+    }
+    .sq-r { background: var(--red); }
+    .sq-y { background: var(--yellow-hi); }
+    .sq-b { background: var(--blue); }
+
+    /* ── BUTTONS ───────────────────────────────────────────── */
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.6rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: var(--bw) solid transparent;
+      font-weight: 400;
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .btn-primary:hover { background: var(--red); border-color: var(--red); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--bg); }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+    .btn-red:hover { background: #AA1E1E; border-color: #AA1E1E; }
 
     /* ── NAV ───────────────────────────────────────────────── */
     nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(10,10,10,0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--green-line);
+      background: var(--bg);
+      border-bottom: var(--bw) solid var(--ink);
       padding: 0 5vw;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 60px;
+      height: 56px;
     }
 
     .nav-wordmark {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       text-decoration: none;
-      color: var(--ink);
-    }
-    .nav-wordmark img {
-      width: 22px;
-      height: 22px;
-      object-fit: contain;
-    }
-    .wordmark-text {
-      font-family: 'DM Serif Display', serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 1.1rem;
-      letter-spacing: 0.01em;
-      color: var(--green);
-    }
-    .wordmark-text span {
+      font-weight: 700;
+      letter-spacing: 0.08em;
       color: var(--ink);
+    }
+    .nav-wordmark .dot { color: var(--red); }
+    .nav-logo {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      flex-shrink: 0;
     }
 
     .nav-links {
       display: flex;
-      gap: 2rem;
+      gap: 2.5rem;
       list-style: none;
+      align-items: center;
     }
     .nav-links a {
       text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 400;
-      letter-spacing: 0.06em;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--ink-soft);
       transition: color var(--transition);
     }
-    .nav-links a:hover { color: var(--green); }
+    .nav-links a:hover { color: var(--ink); }
 
     .nav-cta {
-      background: var(--green);
+      padding: 0.4rem 1rem !important;
+      background: var(--red) !important;
       color: #fff !important;
-      padding: 0.45rem 1.1rem;
-      border-radius: var(--radius);
-      transition: background var(--transition) !important;
+      border: 2px solid var(--red) !important;
     }
-    .nav-cta:hover { background: var(--green-mid) !important; color: #fff !important; }
+    .nav-cta:hover {
+      background: var(--ink) !important;
+      border-color: var(--ink) !important;
+    }
 
     /* ── HERO ──────────────────────────────────────────────── */
     #hero {
-      min-height: 92vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 6rem 5vw 4rem;
-      background: linear-gradient(170deg, #0A0A0A 0%, #1A1A1A 100%);
+      padding: 5rem 5vw 6rem;
+      border-bottom: var(--bw) solid var(--ink);
     }
 
-    .hero-eyebrow {
-      font-size: 0.78rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--green);
-      margin-bottom: 1.2rem;
-      font-weight: 500;
+    .hero-inner { max-width: 1100px; margin: 0 auto; }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 4rem;
+      align-items: end;
     }
 
     .hero-headline {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(3rem, 7vw, 6rem);
-      line-height: 1.1;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(4rem, 8.5vw, 8rem);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
       color: var(--ink);
-      max-width: 800px;
-      margin-bottom: 1.5rem;
     }
-    .hero-headline em {
-      color: var(--green);
-      font-style: italic;
-    }
+    .hero-headline .hi-red { color: var(--red); }
+
+    .hero-right { padding-bottom: 0.25rem; }
 
     .hero-sub {
-      font-size: 1.1rem;
-      color: var(--ink-soft);
-      max-width: 480px;
-      margin: 0 auto 2.5rem;
-      font-weight: 300;
-    }
-
-    .hero-leaf {
-      position: absolute;
-      right: 8vw;
-      top: 14vh;
-      width: 90px;
-      opacity: 0.55;
-      pointer-events: none;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.8rem 2rem;
-      border-radius: var(--radius);
-      font-weight: 500;
-      font-size: 0.95rem;
-      letter-spacing: 0.03em;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: all var(--transition);
-    }
-    .btn-primary {
-      background: var(--green);
-      color: #000;
-    }
-    .btn-primary:hover { background: var(--green-mid); transform: translateY(-1px); }
-    .btn-outline {
-      background: transparent;
-      color: var(--ink);
-      border: 1.5px solid var(--green-line);
-    }
-    .btn-outline:hover { background: var(--green-pale); }
-
-    .hero-reel {
-      margin-top: 3.5rem;
-      width: 100%;
-      max-width: 900px;
-      aspect-ratio: 16 / 9;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 12px 48px rgba(58,107,48,0.15), 0 2px 8px rgba(0,0,0,0.06);
-    }
-    .hero-reel iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    /* ── SECTION COMMON ────────────────────────────────────── */
-    section { padding: 6rem 5vw; }
-
-    .section-label {
-      font-size: 0.75rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--green);
-      font-weight: 500;
-      margin-bottom: 1rem;
-    }
-
-    .section-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.15;
-      color: var(--ink);
-      margin-bottom: 1rem;
-    }
-
-    .divider {
-      border: none;
-      border-top: 1px solid var(--green-line);
-      margin: 0;
-    }
-
-    /* ── SERVICES ──────────────────────────────────────────── */
-    #services {
-      background: #0A0A0A;
-    }
-
-    .services-intro {
-      max-width: 560px;
-      margin-bottom: 4rem;
-    }
-    .services-intro p {
-      color: var(--ink-soft);
       font-size: 1.05rem;
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 3rem;
-      max-width: 1000px;
-    }
-
-    .service-card {
-      background: transparent;
-      padding: 0;
-      border-top: 2px solid var(--green-line);
-      padding-top: 2rem;
-    }
-    .service-card:nth-child(3),
-    .service-card:nth-child(4) {
-      background: transparent;
-    }
-
-    .service-number {
-      font-family: 'DM Serif Display', serif;
-      font-size: 2.5rem;
-      color: var(--green-line);
-      line-height: 1;
-      margin-bottom: 1rem;
-    }
-
-    .service-card h3 {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.5rem;
-      color: var(--ink);
-      margin-bottom: 0.75rem;
-    }
-
-    .service-card p {
       color: var(--ink-soft);
-      font-size: 0.95rem;
-      line-height: 1.7;
-    }
-
-    .service-tags {
-      margin-top: 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-    .tag {
-      font-size: 0.75rem;
-      letter-spacing: 0.05em;
-      padding: 0.25rem 0.65rem;
-      border-radius: 100px;
-      background: var(--green-pale);
-      color: var(--green);
-      border: 1px solid var(--green-line);
-    }
-    .service-card:nth-child(3) .tag,
-    .service-card:nth-child(4) .tag {
-      background: var(--green-pale);
-    }
-
-    /* ── CLIENTS ───────────────────────────────────────────── */
-    #clients {
-      background: #0A0A0A;
-      text-align: center;
-      padding: 4rem 5vw;
-    }
-
-    .clients-label {
-      font-size: 0.75rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--green);
-      font-weight: 500;
+      line-height: 1.75;
       margin-bottom: 2rem;
     }
 
-    .client-list {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 0.5rem 1.5rem;
+    .hero-cta-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    /* ── CLIENTS ───────────────────────────────────────────── */
+    #clients {
+      background: var(--bg-yellow);
+      border-bottom: var(--bw) solid var(--ink);
+      padding: 1.75rem 5vw;
     }
 
-    .client-name {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(1.1rem, 2vw, 1.6rem);
+    .clients-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .clients-label-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
       color: var(--ink);
-      opacity: 0.6;
+      white-space: nowrap;
+      padding-right: 1.5rem;
+      border-right: 2px solid rgba(8,8,8,0.3);
+    }
+
+    .client-names { display: flex; flex-wrap: wrap; align-items: center; }
+
+    .client-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(0.88rem, 1.4vw, 1rem);
+      font-weight: 600;
+      color: var(--ink);
+      opacity: 0.55;
       transition: opacity var(--transition);
       white-space: nowrap;
+      padding: 0 0.8rem;
     }
     .client-name:hover { opacity: 1; }
 
-    .client-dot {
-      color: var(--green-line);
-      font-size: 1.2rem;
-      line-height: 1;
+    .client-sep { color: rgba(8,8,8,0.35); font-size: 0.85rem; }
+
+    /* ── SERVICES ──────────────────────────────────────────── */
+    #services {
+      padding: 6rem 5vw;
+      border-bottom: var(--bw) solid var(--ink);
+    }
+
+    .services-header {
+      max-width: 1100px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+      align-items: end;
+    }
+    .services-header p {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      line-height: 1.75;
+    }
+
+    .services-grid {
+      max-width: 1100px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border: var(--bw) solid var(--ink);
+    }
+
+    .service-card {
+      padding: 2rem 1.5rem;
+      border-right: var(--bw) solid var(--ink);
+      transition: background var(--transition);
+    }
+    .service-card:last-child { border-right: none; }
+    .service-card:hover { background: #FFF8CC; }
+
+    .service-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--red);
+      font-weight: 500;
+      margin-bottom: 1.4rem;
+    }
+
+    .service-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 0.65rem;
+    }
+
+    .service-card p {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      line-height: 1.65;
     }
 
     /* ── WORK ──────────────────────────────────────────────── */
     #work {
-      background: #0A0A0A;
+      padding: 6rem 5vw;
+      border-bottom: var(--bw) solid var(--ink);
+      background: var(--bg-alt);
     }
 
     .work-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin-bottom: 3rem;
-      flex-wrap: wrap;
-      gap: 1rem;
+      max-width: 1100px;
+      margin-bottom: 2.5rem;
     }
 
     .work-grid {
+      max-width: 1100px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
+      gap: 0;
+      border: var(--bw) solid var(--ink);
+    }
+
+    .work-item-featured {
+      grid-column: span 2;
+      border-bottom: var(--bw) solid var(--ink);
     }
 
     .work-item {
-      border-radius: 8px;
       overflow: hidden;
-      background: var(--green-pale);
-      box-shadow: 0 2px 12px rgba(255,107,53,0.1);
-      transition: transform var(--transition), box-shadow var(--transition);
+      background: #000;
+      transition: outline var(--transition);
     }
-    .work-item:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 28px rgba(255,107,53,0.15);
+    .work-item:not(.work-item-featured):first-of-type {
+      border-right: var(--bw) solid var(--ink);
     }
-
-    .work-embed {
-      width: 100%;
-      aspect-ratio: 16 / 9;
+    /* Right-column border */
+    .work-item + .work-item:not(.work-item-featured) {
+      border-left: calc(var(--bw) / 2) solid var(--ink);
     }
-    .work-embed iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
+    .work-item:last-child {
+      border-left: calc(var(--bw)) solid var(--ink);
     }
 
-    /* ── ABOUT ─────────────────────────────────────────────── */
+    .work-embed { width: 100%; aspect-ratio: 16 / 9; }
+    .work-embed iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    .work-meta {
+      padding: 0.8rem 1rem;
+      border-top: 2px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+    }
+    .work-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .work-type {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.63rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--red);
+      border: 2px solid var(--ink);
+      padding: 0.2rem 0.55rem;
+    }
+
+    /* ── PROCESS ───────────────────────────────────────────── */
+    #process {
+      padding: 6rem 5vw;
+      background: var(--bg-blue);
+      border-bottom: var(--bw) solid var(--ink);
+    }
+
+    .process-header { max-width: 1100px; margin-bottom: 3rem; }
+    .process-header .section-title { color: #fff; }
+
+    .process-steps {
+      max-width: 1100px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      border: var(--bw) solid rgba(255,255,255,0.5);
+    }
+
+    .process-step {
+      padding: 1.75rem 1.5rem 2rem;
+      border-right: var(--bw) solid rgba(255,255,255,0.5);
+    }
+    .process-step:last-child { border-right: none; }
+
+    .step-number {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--yellow-hi);
+      line-height: 1;
+      margin-bottom: 1.25rem;
+    }
+
+    .step-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-desc {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+    }
+
+    /* ── ABOUT + VALUE (combined dark) ─────────────────────── */
     #about {
-      background: #1A1A1A;
+      background: var(--bg-dark);
+      padding: 6rem 5vw;
+      border-bottom: var(--bw) solid var(--red-hi);
     }
 
     .about-inner {
+      max-width: 1100px;
       display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 5rem;
-      align-items: center;
-      max-width: 1000px;
+      grid-template-columns: 1fr 1.55fr;
+      gap: 6rem;
+      align-items: start;
     }
 
-    .about-leaf-wrap {
+    .about-left .section-title { color: #fff; }
+
+    .about-stats {
+      margin-top: 2.5rem;
+      border: var(--bw) solid rgba(255,255,255,0.2);
+    }
+    .stat-row {
       display: flex;
-      justify-content: center;
       align-items: center;
+      gap: 1.25rem;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
     }
-    .about-leaf {
-      width: 180px;
-      opacity: 0.75;
-    }
-
-    .about-text .section-title { margin-bottom: 1.25rem; }
-    .about-text p {
-      color: var(--ink-soft);
-      font-size: 1rem;
-      line-height: 1.8;
-      margin-bottom: 1rem;
-    }
-    .about-text p:last-of-type { margin-bottom: 1.75rem; }
-
-    .about-stat-row {
-      display: flex;
-      gap: 2.5rem;
-      margin-top: 0.5rem;
-    }
-    .about-stat strong {
-      display: block;
-      font-family: 'DM Serif Display', serif;
-      font-size: 2rem;
-      color: var(--green);
+    .stat-row:last-child { border-bottom: none; }
+    .stat-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--red-hi);
+      min-width: 70px;
       line-height: 1;
     }
-    .about-stat span {
-      font-size: 0.8rem;
-      color: var(--ink-soft);
-      letter-spacing: 0.05em;
+    .stat-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .about-right-desc {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .value-list {
+      display: flex;
+      flex-direction: column;
+      border: var(--bw) solid rgba(255,255,255,0.18);
+    }
+    .value-list-item {
+      padding: 1.4rem 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .value-list-item:last-child { border-bottom: none; }
+
+    .value-list-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .value-list-title .dot-r { color: var(--red-hi); }
+    .value-list-title .dot-y { color: var(--yellow-hi); }
+    .value-list-title .dot-b { color: var(--blue-hi); }
+
+    .value-list-desc {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.42);
+      line-height: 1.65;
     }
 
     /* ── CONTACT ───────────────────────────────────────────── */
     #contact {
-      background: #0A0A0A;
+      padding: 6rem 5vw;
+      background: var(--bg);
+      border-bottom: var(--bw) solid var(--ink);
     }
 
     .contact-inner {
+      max-width: 1100px;
       display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 5rem;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 7rem;
       align-items: start;
-      max-width: 900px;
     }
 
     .contact-left p {
-      color: var(--ink-soft);
-      margin-top: 1rem;
       font-size: 1rem;
-      line-height: 1.7;
-    }
-    .contact-left .btn { margin-top: 1.5rem; }
-
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
+      color: var(--ink-soft);
+      line-height: 1.75;
+      margin-top: 1rem;
+      margin-bottom: 1.75rem;
     }
 
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
+    /* Form */
+    .contact-form { display: flex; flex-direction: column; gap: 1.1rem; }
 
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-field { display: flex; flex-direction: column; gap: 0.35rem; }
+
     .form-field label {
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.67rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--ink-soft);
-      font-weight: 500;
     }
+
     .form-field input,
     .form-field select,
     .form-field textarea {
-      font-family: 'DM Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 0.95rem;
       color: var(--ink);
-      background: var(--green-pale);
-      border: 1.5px solid var(--green-line);
-      border-radius: var(--radius);
-      padding: 0.65rem 0.85rem;
+      background: var(--bg);
+      border: 2px solid var(--line-dark);
+      border-radius: 0;
+      padding: 0.7rem 0.9rem;
       outline: none;
-      transition: border-color var(--transition), background var(--transition);
+      transition: border-color var(--transition);
       width: 100%;
       resize: vertical;
+      appearance: none;
+      -webkit-appearance: none;
     }
     .form-field input::placeholder,
-    .form-field textarea::placeholder { color: #666; }
+    .form-field textarea::placeholder { color: var(--ink-faint); }
     .form-field input:focus,
     .form-field select:focus,
-    .form-field textarea:focus {
-      border-color: var(--green);
-      background: #0A0A0A;
-    }
-    .form-field textarea { min-height: 110px; }
+    .form-field textarea:focus { border-color: var(--ink); }
+    .form-field textarea { min-height: 120px; }
 
     .form-submit {
-      background: var(--green);
-      color: #000;
-      border: none;
-      border-radius: var(--radius);
-      padding: 0.85rem 2rem;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.95rem;
-      font-weight: 500;
+      background: var(--ink);
+      color: var(--bg);
+      border: var(--bw) solid var(--ink);
+      padding: 0.82rem 2rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: background var(--transition), transform var(--transition);
+      transition: background var(--transition), border-color var(--transition);
       align-self: flex-start;
     }
-    .form-submit:hover { background: var(--green-mid); transform: translateY(-1px); }
+    .form-submit:hover { background: var(--red); border-color: var(--red); }
 
     .form-success {
       display: none;
-      background: var(--green-pale);
-      border: 1px solid var(--green-line);
-      border-radius: var(--radius);
+      border: 2px solid var(--line-dark);
       padding: 1rem 1.25rem;
-      color: var(--green);
-      font-size: 0.95rem;
+      color: var(--ink-soft);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
     }
 
     /* ── FOOTER ────────────────────────────────────────────── */
     footer {
-      background: #000;
-      color: rgba(255,255,255,0.4);
+      background: var(--bg-dark);
+      border-top: var(--bw) solid var(--red);
       padding: 2rem 5vw;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.82rem;
       flex-wrap: wrap;
       gap: 1rem;
     }
 
     .footer-wordmark {
-      font-family: 'DM Serif Display', serif;
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 1rem;
-      color: rgba(255,255,255,0.7);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.8);
+    }
+    .footer-wordmark .dot { color: var(--red-hi); }
+
+    .footer-meta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.28);
     }
 
     footer a {
-      color: rgba(255,255,255,0.4);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.3);
       text-decoration: none;
       transition: color var(--transition);
     }
-    footer a:hover { color: rgba(255,255,255,0.8); }
+    footer a:hover { color: rgba(255,255,255,0.85); }
 
     /* ── RESPONSIVE ────────────────────────────────────────── */
-    @media (max-width: 768px) {
+    @media (max-width: 960px) {
       .nav-links { display: none; }
-      .hero-leaf { width: 55px; top: 10vh; right: 4vw; }
-      .services-grid { grid-template-columns: 1fr; }
+      .hero-layout { grid-template-columns: 1fr; }
+      .hero-right { max-width: 100%; }
+      .services-header { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .service-card { border-right: none; border-bottom: var(--bw) solid var(--ink); }
+      .service-card:nth-child(odd) { border-right: var(--bw) solid var(--ink); }
+      .service-card:last-child { border-bottom: none; }
       .work-grid { grid-template-columns: 1fr; }
-      .about-inner { grid-template-columns: 1fr; gap: 2rem; }
-      .about-leaf-wrap { display: none; }
-      .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .work-item-featured { grid-column: span 1; border-bottom: var(--bw) solid var(--ink); }
+      .work-item:last-child { border-left: none; border-top: var(--bw) solid var(--ink); }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .process-step { border-right: none; border-bottom: var(--bw) solid rgba(255,255,255,0.5); }
+      .process-step:nth-child(odd) { border-right: var(--bw) solid rgba(255,255,255,0.5); }
+      .process-step:last-child { border-bottom: none; }
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
       .form-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card { border-right: none; }
+      .service-card:nth-child(odd) { border-right: none; }
+      .hero-headline { font-size: clamp(3.5rem, 14vw, 5rem); }
     }
   </style>
 </head>
@@ -556,199 +692,246 @@
   <!-- NAV -->
   <nav>
     <a href="#hero" class="nav-wordmark">
-      <img src="assets/leaf.gif" alt="leaf" />
-      <span class="wordmark-text">Garden Post <span>Creative</span></span>
+      <img src="assets/kino-logo.png" alt="" class="nav-logo" aria-hidden="true" />
+      KINO<span class="dot">·</span>SPOT
     </a>
     <ul class="nav-links">
       <li><a href="#services">Services</a></li>
       <li><a href="#work">Work</a></li>
+      <li><a href="#process">Process</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
     </ul>
   </nav>
 
   <!-- HERO -->
-  <section id="hero" style="position:relative;">
-    <img src="assets/leaf.gif" alt="" class="hero-leaf" aria-hidden="true" />
-    <p class="hero-eyebrow">NYC-Based Video Production</p>
-    <h1 class="hero-headline">Videos that grow <br /><em>organically.</em></h1>
-    <p class="hero-sub">Short form, social, and corporate video — edited with clarity, delivered without complication.</p>
-    <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;">
-      <a href="#work" class="btn btn-primary">See Our Work</a>
-      <a href="#contact" class="btn btn-outline">Work With Us</a>
-    </div>
-    <div class="hero-reel">
-      <iframe
-        src="https://player.vimeo.com/video/743280736?autoplay=0&title=0&byline=0&portrait=0&color=3A6B30"
-        allow="autoplay; fullscreen; picture-in-picture"
-        allowfullscreen
-        title="Garden Post Creative — Showreel">
-      </iframe>
-    </div>
-  </section>
-
-  <hr class="divider" />
-
-  <!-- CLIENTS 
-  <section id="clients">
-    <p class="clients-label">Trusted by</p>
-    <div class="client-list">
-      <span class="client-name">ESPN</span>
-      <span class="client-dot">·</span>
-      <span class="client-name">Google</span>
-      <span class="client-dot">·</span>
-      <span class="client-name">Facebook</span>
-      <span class="client-dot">·</span>
-      <span class="client-name">MSG</span>
-      <span class="client-dot">·</span>
-      <span class="client-name">Glossier</span>
-      <span class="client-dot">·</span>
-      <span class="client-name">Adidas</span>
-      <span class="client-dot">·</span>
-      <span class="client-name">Call of Duty</span>
-      <span class="client-dot">·</span>
-      <span class="client-name">Kraft Foods</span>
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="ryb-squares" aria-hidden="true">
+        <span class="sq-r"></span>
+        <span class="sq-y"></span>
+        <span class="sq-b"></span>
+      </div>
+      <div class="hero-layout">
+        <div class="hero-left">
+          <p class="eyebrow">NYC Post-Production Studio</p>
+          <h1 class="hero-headline">
+            Ready, set,<br><span class="hi-red">launch.</span>
+          </h1>
+        </div>
+        <div class="hero-right">
+          <p class="hero-sub">Make an impression with crafted video. Keep a following, with unique content.</p>
+          <div class="hero-cta-row">
+            <a href="#work" class="btn btn-primary">See Our Work</a>
+            <a href="#contact" class="btn btn-outline">Get in Touch</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
--->
-  <hr class="divider" />
 
   <!-- SERVICES -->
   <section id="services">
-    <div class="services-intro">
-      <p class="section-label">What We Do</p>
-      <h2 class="section-title">Simple process.<br />Lasting impression.</h2>
+    <div class="services-header">
+      <div>
+        <p class="eyebrow">What We Do</p>
+        <h2 class="section-title">Five things we do<br>exceptionally well.</h2>
+      </div>
+      <p>We do the work that moves the needle for B2B brands. Senior talent, transparent pricing, and a process that values your time and bandwidth.</p>
     </div>
     <div class="services-grid">
       <div class="service-card">
-        <div class="service-number">01</div>
-        <h3>Social &amp; Short Form</h3>
-        <p>We understand the feed — its rhythm, its pace, its demands.</p>
-        <div class="service-tags">
-          <span class="tag">Instagram Reels</span>
-          <span class="tag">TikTok</span>
-          <span class="tag">YouTube Shorts</span>
-          <span class="tag">Paid Social</span>
-        </div>
+        <div class="service-num">01</div>
+        <h3>Editing</h3>
+        <p>Assembly through final cut. Every frame earns its place — we shape footage into focused, compelling stories.</p>
       </div>
       <div class="service-card">
-        <div class="service-number">02</div>
-        <h3>Corporate &amp; Brand Video</h3>
-        <p>Training videos, conference coverage, brand films, and internal content.</p>
-        <div class="service-tags">
-          <span class="tag">Training</span>
-          <span class="tag">Conferences</span>
-          <span class="tag">Brand Films</span>
-          <span class="tag">Internal Comms</span>
-        </div>
+        <div class="service-num">02</div>
+        <h3>Motion Graphics</h3>
+        <p>UI-forward motion for SaaS content. Product demos, data viz, and branded animation that feels native to the platform.</p>
       </div>
       <div class="service-card">
-        <div class="service-number">03</div>
-        <h3>Color &amp; Sound</h3>
-        <p>Finishing touches that make the difference.</p>
-        <div class="service-tags">
-          <span class="tag">Color Grading</span>
-          <span class="tag">Sound Mix</span>
-          <span class="tag">Music</span>
-          <span class="tag">Subtitles</span>
-        </div>
+        <div class="service-num">03</div>
+        <h3>Explainer Video</h3>
+        <p>Product demos, onboarding flows, feature launches. Complex products made clear in under two minutes.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <h3>Creative Strategy</h3>
+        <p>Content series planning, hook writing, platform guidance. We help you build an audience — not just a video.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <h3>Compliance &amp; Delivery</h3>
+        <p>Platform specs, legal titles, closed captions, and a master package — every format, every platform, done right.</p>
       </div>
     </div>
   </section>
-
-  <hr class="divider" />
 
   <!-- WORK -->
   <section id="work">
     <div class="work-header">
-      <div>
-        <p class="section-label">Selected Work</p>
-        <h2 class="section-title">What we've grown.</h2>
-      </div>
+      <p class="eyebrow">Selected Work</p>
+      <h2 class="section-title">Recent projects.</h2>
     </div>
     <div class="work-grid">
-      <div class="work-item">
+      <div class="work-item work-item-featured">
         <div class="work-embed">
           <iframe
-            src="https://player.vimeo.com/video/1167802380?title=0&byline=0&portrait=0&color=3A6B30"
+            src="https://player.vimeo.com/video/1167802380?title=0&byline=0&portrait=0"
             allow="autoplay; fullscreen; picture-in-picture"
             allowfullscreen>
           </iframe>
+        </div>
+        <div class="work-meta">
+          <span class="work-title">Story Protocol: The Power of IP</span>
+          <span class="work-type">Product Explainer</span>
         </div>
       </div>
       <div class="work-item">
         <div class="work-embed">
           <iframe
-            src="https://player.vimeo.com/video/1167802584?title=0&byline=0&portrait=0&color=3A6B30"
+            src="https://player.vimeo.com/video/1167797233?title=0&byline=0&portrait=0"
             allow="autoplay; fullscreen; picture-in-picture"
             allowfullscreen>
           </iframe>
+        </div>
+        <div class="work-meta">
+          <span class="work-title">John Varvatos: Spring '26</span>
+          <span class="work-type">Product Launch</span>
         </div>
       </div>
       <div class="work-item">
         <div class="work-embed">
           <iframe
-            src="https://player.vimeo.com/video/1167797233?title=0&byline=0&portrait=0&color=3A6B30"
+            src="https://player.vimeo.com/video/644402138?h=ba276063ba&title=0&byline=0&portrait=0"
             allow="autoplay; fullscreen; picture-in-picture"
             allowfullscreen>
           </iframe>
         </div>
-      </div>
-      <div class="work-item">
-        <div class="work-embed">
-          <iframe
-            src="https://player.vimeo.com/video/456354692?title=0&byline=0&portrait=0&color=3A6B30"
-            allow="autoplay; fullscreen; picture-in-picture"
-            allowfullscreen>
-          </iframe>
+        <div class="work-meta">
+          <span class="work-title">Playground Sessions: Homepage</span>
+          <span class="work-type">Homepage Video</span>
         </div>
       </div>
     </div>
   </section>
 
-  <hr class="divider" />
+  <!-- CLIENTS -->
+  <section id="clients">
+    <div class="clients-inner">
+      <span class="clients-label-tag">Past Clients</span>
+      <div class="client-names">
+        <span class="client-name">ESPN</span>
+        <span class="client-sep">·</span>
+        <span class="client-name">Google</span>
+        <span class="client-sep">·</span>
+        <span class="client-name">Facebook</span>
+        <span class="client-sep">·</span>
+        <span class="client-name">Figma</span>
+        <span class="client-sep">·</span>
+        <span class="client-name">MSG</span>
+        <span class="client-sep">·</span>
+        <span class="client-name">Kraft Foods</span>
+      </div>
+    </div>
+  </section>
 
-  <!-- ABOUT -->
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="process-header">
+      <p class="eyebrow eyebrow-blue">Our Process</p>
+      <h2 class="section-title">From brief to broadcast.</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-number">01</div>
+        <div class="step-title">Kickoff</div>
+        <p class="step-desc">Align on goals, audience, and platform. We come prepared.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">02</div>
+        <div class="step-title">Scripting</div>
+        <p class="step-desc">Messaging architecture and copy — written to hook and convert.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">03</div>
+        <div class="step-title">Storyboard</div>
+        <p class="step-desc">Visual blueprint locked before a single frame is touched.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">04</div>
+        <div class="step-title">Motion</div>
+        <p class="step-desc">Edit, color, motion graphics, sound — all in-house.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">05</div>
+        <div class="step-title">Review</div>
+        <p class="step-desc">Two structured rounds of revisions with fast turnaround.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">06</div>
+        <div class="step-title">Deliver</div>
+        <p class="step-desc">Masters, social cutdowns, platform specs — a complete package.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT + VALUE (combined) -->
   <section id="about">
     <div class="about-inner">
-      <div class="about-leaf-wrap">
-        <img src="assets/leaf.gif" alt="leaf" class="about-leaf" />
+      <div class="about-left">
+        <p class="eyebrow eyebrow-inv">About Us</p>
+        <h2 class="section-title">Built for<br>B2B.</h2>
+        <div class="about-stats">
+          <div class="stat-row">
+            <span class="stat-number">10+</span>
+            <span class="stat-label">Years Experience</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-number">100+</span>
+            <span class="stat-label">Successful Deliveries</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-number">NYC</span>
+            <span class="stat-label">Based · Remote-Ready</span>
+          </div>
+        </div>
       </div>
-      <div class="about-text">
-        <p class="section-label">About Us</p>
-        <h2 class="section-title">Ten years in the field.</h2>
-         <p>Garden Post Creative is a NYC-based creative agency with over a decade of experience delivering unforgettable, conversation starting work that cuts through the noise.</p>
-        <p>Whether you're a brand, agency, or production company, we plug in seamlessly, make progress, and care about the work.</p>
-        <div class="about-stat-row">
-          <div class="about-stat">
-            <strong>10+</strong>
-            <span>Years Experience</span>
+      <div class="about-right">
+        <p class="about-right-desc">Kino Spot is a NYC-based post-production studio with a decade of experience in B2B SaaS explainers, product launches, and branded video. We've delivered for ESPN, Google, Figma, and dozens of growth-stage companies who needed content that actually performs.</p>
+        <div class="value-list">
+          <div class="value-list-item">
+            <div class="value-list-title">
+              <span class="dot-r">●</span> Senior craft. Half the overhead.
+            </div>
+            <p class="value-list-desc">A decade of agency experience, none of the layers. Direct communication. Transparent pricing.</p>
           </div>
-          <div class="about-stat">
-            <strong>100+</strong>
-            <span>Campaigns Launched</span>
+          <div class="value-list-item">
+            <div class="value-list-title">
+              <span class="dot-y">●</span> We speak SaaS and social.
+            </div>
+            <p class="value-list-desc">We know the hooks, pacing, and motion patterns that hold B2B attention past the 3-second mark.</p>
           </div>
-          <div class="about-stat">
-            <strong>NYC</strong>
-            <span>Based</span>
+          <div class="value-list-item">
+            <div class="value-list-title">
+              <span class="dot-b">●</span> One studio. Any scope.
+            </div>
+            <p class="value-list-desc">A single explainer or a full content series — we scale to your calendar, not the other way around.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
-
-  <hr class="divider" />
 
   <!-- CONTACT -->
   <section id="contact">
     <div class="contact-inner">
       <div class="contact-left">
-        <p class="section-label">Contact</p>
-        <h2 class="section-title">Let's make something.</h2>
-        <p>Tell us about your project.</p>
-        <a href="mailto:dannyeligarfield@gmail.com" class="btn btn-primary" style="margin-top:1.5rem;">
-          Email Us Directly
-        </a>
+        <p class="eyebrow">Contact</p>
+        <h2 class="section-title">Let's make<br>something.</h2>
+        <p>Tell us about your project — scope, timeline, and what you're trying to achieve.</p>
+        <a href="mailto:dannyeligarfield@gmail.com" class="btn btn-red">Email Us Directly</a>
       </div>
       <form class="contact-form" id="contactForm">
         <div class="form-row">
@@ -761,14 +944,29 @@
             <input type="email" id="email" name="email" placeholder="you@company.com" required />
           </div>
         </div>
-  
+        <div class="form-field">
+          <label for="company">Company</label>
+          <input type="text" id="company" name="company" placeholder="Your company" />
+        </div>
+        <div class="form-field">
+          <label for="service">Type of project</label>
+          <select id="service" name="service">
+            <option value="">Select a service...</option>
+            <option value="explainer">Explainer / Product Demo</option>
+            <option value="launch">Product Launch Video</option>
+            <option value="motion">Motion Graphics</option>
+            <option value="social">Social Cutdowns</option>
+            <option value="strategy">Content Strategy</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
         <div class="form-field">
           <label for="message">Tell us about your project</label>
           <textarea id="message" name="message" placeholder="Scope, timeline, platform — anything helps." required></textarea>
         </div>
         <button type="submit" class="form-submit">Send Message →</button>
         <div class="form-success" id="formSuccess">
-          Thanks! We'll be in touch shortly.
+          Message received. We'll be in touch soon.
         </div>
       </form>
     </div>
@@ -776,27 +974,26 @@
 
   <!-- FOOTER -->
   <footer>
-    <span class="footer-wordmark">Garden Post Creative</span>
-    <span>© 2025 · NYC</span>
-    <a href="mailto:dannyeligarfield@gmail.com">Write to us.</a>
+    <span class="footer-wordmark">KINO<span class="dot">·</span>SPOT</span>
+    <span class="footer-meta">© 2026 · New York City</span>
+    <a href="mailto:dannyeligarfield@gmail.com">Get in touch</a>
   </footer>
 
   <script>
-    // Contact form → mailto fallback
     document.getElementById('contactForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const name    = document.getElementById('name').value;
       const email   = document.getElementById('email').value;
+      const company = document.getElementById('company').value;
       const service = document.getElementById('service').value;
       const message = document.getElementById('message').value;
 
-      const subject = encodeURIComponent('Garden Post Creative — Project Inquiry');
+      const subject = encodeURIComponent('Kino Spot — Project Inquiry');
       const body    = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\nService: ${service}\n\n${message}`
+        `Name: ${name}\nEmail: ${email}\nCompany: ${company}\nProject Type: ${service}\n\n${message}`
       );
 
       window.location.href = `mailto:dannyeligarfield@gmail.com?subject=${subject}&body=${body}`;
-
       document.getElementById('formSuccess').style.display = 'block';
       this.reset();
     });
